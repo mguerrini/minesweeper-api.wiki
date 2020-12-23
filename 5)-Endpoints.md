@@ -396,3 +396,79 @@ All the endpoints, when an error occurs, return the following structure:
   }
 ]
 ```
+
+# Show Game
+
+- Path: `minesweeper/users/:user_id/games/:game_id/show`
+- Rest verb: GET
+
+- Responses:
+  - 400: Bad Request with the description of the error.
+  - 200: OK
+```
+{
+    "id": "aaad1eb050ee4d8395406efa0cdf7e4c",
+    "start_time": "0001-01-01T00:00:00Z",
+    "finish_time": "0001-01-01T00:00:00Z",
+    "status": "GameStatus_Created",
+    "board": {
+        "row_count": 2,
+        "col_count": 3,
+        "mines_count": 1,
+        "cells": [
+            [
+                {
+                    "type": "CellType_Empty",
+                    "row": 0,
+                    "col": 0,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                },
+                {
+                    "type": "CellType_Number",
+                    "row": 0,
+                    "col": 1,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": 1
+                },
+                {
+                    "type": "CellType_Mine",
+                    "row": 0,
+                    "col": 2,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                }
+            ],
+            [
+                {
+                    "type": "CellType_Empty",
+                    "row": 1,
+                    "col": 0,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                },
+                {
+                    "type": "CellType_Number",
+                    "row": 1,
+                    "col": 1,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": 1
+                },
+                {
+                    "type": "CellType_Number",
+                    "row": 1,
+                    "col": 2,
+                    "is_revealed": false,
+                    "mark": "CellMarkType_None",
+                    "number": 1
+                }
+            ]
+        ]
+    }
+}
+```
