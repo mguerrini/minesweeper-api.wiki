@@ -1,6 +1,4 @@
-# Description
-
-## What to build
+# What to build
 The following is a list of items (prioritized from most important to least important) we wish to see:
 * Design and implement  a documented RESTful API for the game (think of a mobile app for your API)
 * Implement an API client library for the API designed above. Ideally, in a different language, of your preference, to the one used for the API
@@ -13,7 +11,7 @@ The following is a list of items (prioritized from most important to least impor
 * Ability to select the game parameters: number of rows, columns, and mines
 * Ability to support multiple users/accounts
 
-## Non-functional requirements
+# Non-functional requirements
 - Use Golang as the main language
 - The time for solving the challenge ideally is one week BUT we need your best on the solution so you are allowed to take extra time if you need so.  Just make sure to let me know.
 - Be sure to complete all the features
