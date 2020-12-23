@@ -1,3 +1,7 @@
+# Client
+
+The client can be downloaded from WWWW. Its for windows operating system's and it's already configured.
+
 # Server
 
 The application is hosted on heroku (https://www.heroku.com/home). 
