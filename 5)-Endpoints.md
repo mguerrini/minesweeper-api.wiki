@@ -472,3 +472,22 @@ All the endpoints, when an error occurs, return the following structure:
     }
 }
 ```
+
+# Delete Game
+
+- Path: `minesweeper/users/:user_id/games/:game_id`
+- Rest verb: DELETE
+
+- Responses:
+  - 400: Bad Request with the description of the error.
+  - 200: OK
+
+
+# Delete All User's Games
+
+- Path: `minesweeper/users/:user_id/games`
+- Rest verb: DELETE
+
+- Responses:
+  - 400: Bad Request with the description of the error.
+  - 200: OK
