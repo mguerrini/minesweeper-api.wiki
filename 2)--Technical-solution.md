@@ -73,7 +73,24 @@ This entity contains data of the game, which can have 4 possible states:
 
 ![](https://github.com/mguerrini/minesweeper/blob/main/docs/images/DomainView.png)
 
+### Description
 
+#### MinesweeperGameFactory class:
+It's in charge of building a new game, a new Game instance and its dependencies. At first, the board is created with all cells of type Cell (Class name).
+
+Once the game is created, MinesLocator takes it and places the mines. The MineLocator type to be used comes from the configuration file. There are 2 implementations: 
+* FixedMinesLocator: It places the mines in fixed locations, determined by their configuration. It's used for testing.
+* RandomMinesLocator: It places the mines randomly.
+
+When a mine is placed on the board, the Cell is replaced by a MineCell one.
+
+Finally, the Board _setCellNumbers_ private method is invoked, which calculates the numbers that surround the mines. When a cell must contain a number, the cell entity is replaced by a NumberCell one.
+
+#### Game class:
+
+##### Methods
+* GetData(): It returns to a complete GameData instance with all its updated relationships. 
+* RevealCell(): It's in charge of revealing the cell by invoking the method _Reveal()_ in the Cell located at board in the received coordinates. If the cell contained a mine, the game is ended by changing the state to Lost, updating the end time and revealing the location of all the mines. The board is left with Cell or MineCell cells only. If it didn't contain a mine, the state of the game doesn't change.
 
 
 ![](https://github.com/mguerrini/minesweeper-api/blob/main/docs/images/ControllersView.png)
