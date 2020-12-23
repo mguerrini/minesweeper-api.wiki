@@ -74,3 +74,69 @@ All the endpoints, when an error occurs, return the following structure:
   }
 } 
 ```
+
+# Reveal Cell
+
+- Path: `minesweeper/users/:user_id/games/:game_id/reveal`
+- Rest verb: PUT
+- Request:
+```
+{
+    "row" : 2,
+    "col : 2
+}
+```
+- Responses:
+  - 400: Bad Request with the description of the error.
+  - 200: OK
+```
+{
+  "id":"dc635982bdfb4e1e8aca5d214f860189",
+  "start_time":"2020-12-23T20:32:45.493014275Z",
+  "finish_time":"0001-01-01T00:00:00Z",
+  "status":"GameStatus_Playing",
+  "board":{
+    "row_count":2,
+    "col_count":2,
+    "mines_count":1,
+    "cells":[
+      [
+        {
+          "type":"CellType_Number",
+          "row":0,
+          "col":0,
+          "is_revealed":true,
+          "mark":"CellMarkType_None",
+          "number":1
+        },
+        {
+          "type":"CellType_Unknown",
+          "row":0,
+          "col":1,
+          "is_revealed":false,
+          "mark":"CellMarkType_None",
+          "number":-1
+        }
+      ],
+      [
+        {
+          "type":"CellType_Unknown",
+          "row":1,
+          "col":0,
+          "is_revealed":false,
+          "mark":"CellMarkType_None",
+          "number":-1
+        },
+        {
+          "type":"CellType_Unknown",
+          "row":1,
+          "col":1,
+          "is_revealed":false,
+          "mark":"CellMarkType_None",
+          "number":-1
+        }
+      ]
+    ]
+  }
+}
+```
