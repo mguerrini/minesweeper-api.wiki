@@ -209,3 +209,63 @@ All the endpoints, when an error occurs, return the following structure:
   }
 }
 ```
+
+# Get Game
+
+- Path: `minesweeper/users/:user_id/games/:game_id`
+- Rest verb: GET
+
+- Responses:
+  - 400: Bad Request with the description of the error.
+  - 200: OK
+```
+{
+    "id": "dc635982bdfb4e1e8aca5d214f860189",
+    "start_time": "2020-12-23T20:32:45.493014275Z",
+    "finish_time": "2020-12-23T20:38:44.727248497Z",
+    "status": "GameStatus_Won",
+    "board": {
+        "row_count": 2,
+        "col_count": 2,
+        "mines_count": 1,
+        "cells": [
+            [
+                {
+                    "type": "CellType_Empty",
+                    "row": 0,
+                    "col": 0,
+                    "is_revealed": true,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                },
+                {
+                    "type": "CellType_Mine",
+                    "row": 0,
+                    "col": 1,
+                    "is_revealed": true,
+                    "mark": "CellMarkType_Flag",
+                    "number": -1
+                }
+            ],
+            [
+                {
+                    "type": "CellType_Empty",
+                    "row": 1,
+                    "col": 0,
+                    "is_revealed": true,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                },
+                {
+                    "type": "CellType_Empty",
+                    "row": 1,
+                    "col": 1,
+                    "is_revealed": true,
+                    "mark": "CellMarkType_None",
+                    "number": -1
+                }
+            ]
+        ]
+    }
+}
+```
