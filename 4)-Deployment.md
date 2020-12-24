@@ -1,6 +1,8 @@
 # Client
 
-The client can be downloaded from WWWW. Its for windows operating system's and it's already configured.
+The client repository is https://github.com/mguerrini/minesweeper-view. And application can be downloaded from https://github.com/mguerrini/minesweeper-view/releases/tag/0.0.1. 
+
+Its for windows operating system's and it's already configured.
 
 # Server
 
