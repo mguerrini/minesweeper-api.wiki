@@ -1,3 +1,5 @@
+The base URL for the services deployed in heroku is https://mguerrini-minesweeper-api.herokuapp.com/
+
 All the endpoints, when an error occurs, return the following structure:
 
 ```
