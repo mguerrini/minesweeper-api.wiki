@@ -2,9 +2,9 @@
 
 **User -> SignIn**: Allow set an user to start playing
 
-**Game -> New Game**: Open a pop up that allow select a configuration for the game. 
+**Game -> New Game**: Open a PopUp that allow select a configuration for the game. 
 
-**Game -> Resume Game**: Open a Pop Up view that show all the user's games. In this view you can select a game to resume, delete, Also you can delete  all games.
+**Game -> Resume Game**: Open a PopUp view that show all the user's games. In this view you can select a game to resume, delete, Also you can delete  all games.
 
 
 # Mouse
