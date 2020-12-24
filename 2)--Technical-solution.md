@@ -139,6 +139,6 @@ The _ShowGame_ method is rather for debugging, returns the original _GameData_ s
 
 ![](https://github.com/mguerrini/minesweeper-api/blob/main/docs/images/ControllersView.png)
 
-All the X_Request_ entities exist in this layer, the playload received is deserealized into one X_Request_ entity and then transformed to invoke the applicable service method.
+All the _XRequest_ entities exist in this layer, the playload received is deserealized into one _XRequest_ entity and then transformed to invoke the applicable service method.
 
 
