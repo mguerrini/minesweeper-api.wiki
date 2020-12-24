@@ -19,7 +19,7 @@ There are common component implementations such as Logger, Errors, etc. Two of t
 ### Package configs
 It's in charge of reading config data of one or more files with yaml format. All the application config is in these files.
 
-##### config interface
+#### config interface
 * _Exist(path string) bool_: It returns _True_ or _False_ indicating if the yaml path exists.
 * _IsNil(path string) bool_: It returns _True_ if the path has an associated value. If not, it returns _False_.
 * _Clean()_: It cleans the config.
