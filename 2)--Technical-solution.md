@@ -59,14 +59,14 @@ This entity contains data of the game, which can have 4 possible states:
 #### CellData class:
 
 ##### Properties:
-* Type: It indicates the cell type is: _Mine_, _Empty_ or _Numbe_r. The _Unknown_ type is when the cell hasn't been revealed yet and hence its content remains unknown.
-* IsRevealed: It indicates whether the cell was revealed (i.e. its content is visible).
-* Mark: It indicates whether the cell has a mark (_None_, _Flag_ or _Question_).
-* Number: If the cell is a Number type, then its property contains the number.
+* _Type_: It indicates the cell type is: _Mine_, _Empty_ or _Numbe_r. The _Unknown_ type is when the cell hasn't been revealed yet and hence its content remains unknown.
+* _IsRevealed_: It indicates whether the cell was revealed (i.e. its content is visible).
+* _Mark_: It indicates whether the cell has a mark (_None_, _Flag_ or _Question_).
+* _Number_: If the cell is a Number type, then its property contains the number.
 
 ##### Methods:
-* Hide(): It hides the cell. It's transformed to an Unknown type and the value of the Number property is deleted.
-* Reveal(): The IsRevealed property is set to True.
+* _Hide()_: It hides the cell. It's transformed to an Unknown type and the value of the Number property is deleted.
+* _Reveal()_: The IsRevealed property is set to True.
 
 
 ## Domain view
@@ -97,8 +97,8 @@ Finally, the Board _setCellNumbers_ private method is invoked, which calculates 
 As can be seen, there are 4 types of cells and each of them has a different behavior when executing the _Mark()_ or _Reveal()_ method.
 
 ##### Cell Entity Methods:
-* Mark(): When _IsRevealed_ is _False_, a new _MarkedCell_ cell is created, which refers to the original cell and the one that is on the board and is replaced by this new instance. The original one is assigned to the _MarkedCell _property.
-* Reveal(): If _IsRevealed_ is _False_, nothing is done. If not, the _IsRevealed _property is updated to _True _and _Reveal()_ is invoked to all the neighbor cells. _False_ is returned, indicating the cell didn't contain any mines.
+* _Mark()_: When _IsRevealed_ is _False_, a new _MarkedCell_ cell is created, which refers to the original cell and the one that is on the board and is replaced by this new instance. The original one is assigned to the _MarkedCell _property.
+* _Reveal()_: If _IsRevealed_ is _False_, nothing is done. If not, the _IsRevealed _property is updated to _True _and _Reveal()_ is invoked to all the neighbor cells. _False_ is returned, indicating the cell didn't contain any mines.
 
 ##### Mine Cell Entity Methods
 * _Mark()_: It redirects the invocation to the _Cell_ class _Mark()_ method.
