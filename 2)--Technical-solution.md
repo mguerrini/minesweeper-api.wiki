@@ -93,6 +93,33 @@ Finally, the Board _setCellNumbers_ private method is invoked, which calculates 
 * RevealCell(): It's in charge of revealing the cell by invoking the method _Reveal()_ in the Cell located at board in the received coordinates. If the cell contained a mine, the game is ended by changing the state to Lost, updating the end time and revealing the location of all the mines. The board is left with Cell or MineCell cells only. If it didn't contain a mine, the state of the game doesn't change.
 
 
+#### Cell hierarchy classes:
+As can be seen, there are 4 types of cells and each of them has a different behavior when executing the Mark() or Reveal() method.
+
+##### Cell Entity Methods:
+* Mark(): When _IsRevealed_ is _False_, a new _MarkedCell_ cell is created, which refers to the original cell and the one that is on the board and is replaced by this new instance. The original one is assigned to the _MarkedCell _property.
+* Reveal(): If _IsRevealed_ is _False_, nothing is done. If not, the _IsRevealed _property is updated to _True _and _Reveal()_ is invoked to all the neighbor cells. _False_ is returned, indicating the cell didn't contain any mines.
+
+##### Mine Cell Entity Methods
+●Mark: It redirects the invocation to the Cell class Mark method.
+●Reveal: The IsRevealed property is set to True and it returns True, indicating a mine was found.
+
+Number Cell Methods
+●Mark: It redirects the invocation to the Cell class Mark method.
+●Reveal: The IsRevealed property is set to True and it returns False, indicating no mine was found.
+
+Marked Cell Methods
+
+It represents that the cell has a Flag or Question mark. It implements the Decorator pattern to intercept the Mark and Reveal methods.
+
+●Mark: If the parameter’s order is to mark with Flag or Question, the mark type is updated and it's ended. If the order is to mark with None, the current cell of the board is renewed and replaced by the one in the MarkedCell property, the original one. 
+ 
+●Reveal: If the cell has the Flag mark, it doesn't do anything and returns False. In contrast, if it has the Question mark, first it performs the same process that is carried out in Mark when the None label is intended and then Reveal is invoked from the original cell.
+
+
+
+
+
 ![](https://github.com/mguerrini/minesweeper-api/blob/main/docs/images/ControllersView.png)
 
 
