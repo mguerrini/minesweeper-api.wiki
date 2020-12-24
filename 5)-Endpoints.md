@@ -2,9 +2,10 @@ All the endpoints, when an error occurs, return the following structure:
 
 ```
 {
-  "code": "rows and columns must be equals",
+  "code": 400,
   "status": "bad_request",
-  "status": 400
+  "error": "invalid value",
+  "description": "The user id is mandatory"
 }
 ```
 
