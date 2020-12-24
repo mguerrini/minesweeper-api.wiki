@@ -4,7 +4,7 @@ There's one package per layer: _controller_, _services_, _domain_, _dal_, _share
 
 This library allows for the interception of the requests before and after they get to the controller. In this way, a kind of AOP (Aspect Oriented Programming) can be implemented. The aspects implemented are executed in the following sequence:
 
-**RecoveryWithWriter **-> **HandleError **-> **HandleRequestAndResponse **-> **Controller**
+**RecoveryWithWriter** -> **HandleError** -> **HandleRequestAndResponse** -> **Controller**
 
 * _RecoveryWithWriter_: It catches the panics and logs the error and the stack, and returns an Internal Server Error code.
 
