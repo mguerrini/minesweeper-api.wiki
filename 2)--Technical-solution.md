@@ -51,7 +51,7 @@ This entity contains data of the game, which can have 4 possible states:
 
 **Created:** The game has been created but no action has been performed on the board so far, so time hasn't started running yet.
 
-**Playing:** It indicates the game started but isn't over yet. In the Created state, when some action is performed on the board, it changes to the Playing state and the start time is set in the StartTime property (the Game entity performs the state change.)
+**Playing:** It indicates the game started but isn't over yet. In the _Created_ state, when some action is performed on the board, it changes to the _Playing_ state and the start time is set in the _StartTime_ property (the Game entity performs the state change.)
 
 **Won and Lost:** It indicates the game is over (it was won or lost.)
 
@@ -59,9 +59,9 @@ This entity contains data of the game, which can have 4 possible states:
 #### CellData class:
 
 ##### Properties:
-* Type: It indicates the cell type is: Mine, Empty or Number. The Unknown type is when the cell hasn't been revealed yet and hence its content remains unknown.
-* IsRevealed: It indicates whether the cell was revealed (i.e. its content is visible.)
-* Mark: It indicates whether the cell has a mark (None, Flag or Question.)
+* Type: It indicates the cell type is: _Mine_, _Empty_ or _Numbe_r. The _Unknown_ type is when the cell hasn't been revealed yet and hence its content remains unknown.
+* IsRevealed: It indicates whether the cell was revealed (i.e. its content is visible).
+* Mark: It indicates whether the cell has a mark (_None_, _Flag_ or _Question_).
 * Number: If the cell is a Number type, then its property contains the number.
 
 ##### Methods:
@@ -79,58 +79,66 @@ This entity contains data of the game, which can have 4 possible states:
 It's in charge of building a new game, a new Game instance and its dependencies. At first, the board is created with all cells of type Cell (Class name).
 
 Once the game is created, MinesLocator takes it and places the mines. The MineLocator type to be used comes from the configuration file. There are 2 implementations: 
-* FixedMinesLocator: It places the mines in fixed locations, determined by their configuration. It's used for testing.
-* RandomMinesLocator: It places the mines randomly.
+* _FixedMinesLocator_: It places the mines in fixed locations, determined by their configuration. It's used for testing.
+* _RandomMinesLocator_: It places the mines randomly.
 
 When a mine is placed on the board, the Cell is replaced by a MineCell one.
 
-Finally, the Board _setCellNumbers_ private method is invoked, which calculates the numbers that surround the mines. When a cell must contain a number, the cell entity is replaced by a NumberCell one.
+Finally, the Board _setCellNumbers_ private method is invoked, which calculates the numbers that surround the mines. When a cell must contain a number, the cell entity is replaced by a _NumberCell_ one.
 
 #### Game class:
 
 ##### Methods
-* GetData(): It returns to a complete GameData instance with all its updated relationships. 
-* RevealCell(): It's in charge of revealing the cell by invoking the method _Reveal()_ in the Cell located at board in the received coordinates. If the cell contained a mine, the game is ended by changing the state to Lost, updating the end time and revealing the location of all the mines. The board is left with Cell or MineCell cells only. If it didn't contain a mine, the state of the game doesn't change.
+* _GetData()_: It returns to a complete GameData instance with all its updated relationships. 
+* _RevealCell()_: It's in charge of revealing the cell by invoking the method _Reveal()_ in the Cell located in the board at the received coordinates. If the cell contained a mine, the game is ended by changing the state to Lost, updating the end time and revealing the location of all the mines. The board is left with Cell or MineCell cells only. If it didn't contain a mine, the state of the game doesn't change.
 
 
 #### Cell hierarchy classes:
-As can be seen, there are 4 types of cells and each of them has a different behavior when executing the Mark() or Reveal() method.
+As can be seen, there are 4 types of cells and each of them has a different behavior when executing the _Mark()_ or _Reveal()_ method.
 
 ##### Cell Entity Methods:
 * Mark(): When _IsRevealed_ is _False_, a new _MarkedCell_ cell is created, which refers to the original cell and the one that is on the board and is replaced by this new instance. The original one is assigned to the _MarkedCell _property.
 * Reveal(): If _IsRevealed_ is _False_, nothing is done. If not, the _IsRevealed _property is updated to _True _and _Reveal()_ is invoked to all the neighbor cells. _False_ is returned, indicating the cell didn't contain any mines.
 
 ##### Mine Cell Entity Methods
-●Mark: It redirects the invocation to the Cell class Mark method.
-●Reveal: The IsRevealed property is set to True and it returns True, indicating a mine was found.
+* _Mark()_: It redirects the invocation to the _Cell_ class _Mark()_ method.
+* _Reveal()_: The _IsRevealed_ property is set to _True_ and it returns _True_, indicating a mine was found.
 
-Number Cell Methods
-●Mark: It redirects the invocation to the Cell class Mark method.
-●Reveal: The IsRevealed property is set to True and it returns False, indicating no mine was found.
+##### Number Cell Methods
+* _Mark()_: It redirects the invocation to the _Cell_ class _Mark()_ method.
+* _Reveal()_: The IsRevealed property is set to _True_ and it returns _False_, indicating no mine was found.
 
-Marked Cell Methods
+##### Marked Cell Methods
 
-It represents that the cell has a Flag or Question mark. It implements the Decorator pattern to intercept the Mark and Reveal methods.
+It represents that the cell has a Flag or Question mark. It implements the Decorator pattern to intercept the _Mark()_ and _Reveal()_ methods.
 
-●Mark: If the parameter’s order is to mark with Flag or Question, the mark type is updated and it's ended. If the order is to mark with None, the current cell of the board is renewed and replaced by the one in the MarkedCell property, the original one. 
- 
-●Reveal: If the cell has the Flag mark, it doesn't do anything and returns False. In contrast, if it has the Question mark, first it performs the same process that is carried out in Mark when the None label is intended and then Reveal is invoked from the original cell.
-
+* _Mark()_: If the parameter’s order is to mark with _Flag_ or _Question_, the mark type is updated and it's ended. If the order is to mark with _None_, the current cell of the board is renewed and replaced by the one in the _MarkedCell_ property, the original one. 
+* _Reveal()_: If the cell has the _Flag_ mark, it doesn't do anything and returns _False_. In contrast, if it has the _Question_ mark, first it performs the same process that is carried out in _Mark()_ when the _None_ label is intended and then _Reveal()_ is invoked from the original cell.
 
 
+## Dal view
+
+![](https://github.com/mguerrini/minesweeper/blob/main/docs/images/DalView.png)
+
+_GameDal_ is in charge of the persistence of games, linking them to a user. There are two implementations, one persists in the memory and the other in a database. The persistence to be used comes from the configuration file.
 
 
-![](https://github.com/mguerrini/minesweeper-api/blob/main/docs/images/ControllersView.png)
-
-
+## Service view
 
 ![](https://github.com/mguerrini/minesweeper/blob/main/docs/images/ServiceView.png)
 
 
+The _IMinesweeperService_ interface defines the methods exposed by the service and there's only one implementation.
+
+All the methods that return _GameData_, except _ShowGame_, hide the data of the cells that aren't revealed. When a cell has the _IsRevealed_ property in _False_, it's transformed to the _Unknown_ type. In this way, clients don't know what's in each of them either. This is information handled by the domain layer only.
+
+The _ShowGame_ method is rather for debugging, returns the original _GameData_ structure with all the information (no _Unknown_ cells).
 
 
+## Controller view
+
+![](https://github.com/mguerrini/minesweeper-api/blob/main/docs/images/ControllersView.png)
+
+All the X_Request_ entities exist in this layer, the playload received is deserealized into one X_Request_ entity and then transformed to invoke the applicable service method.
 
 
-Data access layer
-
-![](https://github.com/mguerrini/minesweeper/blob/main/docs/images/DalView.png)
