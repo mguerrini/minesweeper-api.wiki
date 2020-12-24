@@ -48,7 +48,10 @@ _configurationName (optional, it can be empty):_ Name of the configuration that 
 2. Register the FactoryMethods. 
 This operation has to be performed at the beginning of the tasks since all the factories have to be registered before they are needed. In this solution, this is done within the package _server_.
 
-[Ejemplo de registración de los dos factories de MinesLocator]
+`factory.FactoryRegistrySingleton().RegisterFactory("random_MinesLocator", domain.CreateRandomMinesLocator)
+factory.FactoryRegistrySingleton().RegisterFactory("fixed_MinesLocator", domain.CreateFixedMinesLocator)`
+
+Thenext method register the factory
 
 `RegisterFactory(factoryName string, fact func(configurationName string) (interface{},  error))`
 
@@ -60,20 +63,56 @@ _fact_: (Method factory) Method that receives a configuration name and returns a
 3. Define the factory configuration in the yaml configuration file
 Within the yaml file, the information needed to use the registered factories and its respective configuration. The configuration yaml structure is as follows:
 
-[poner ejemplo de código]
+`
+   factoryConfiguracionName: 
+      factory: “......”
+         configuration:
+            ....
+            ....
+`
 
 **Where**:
 _factoryConfigurationName_: Factory configuration root node.
 _factory_: It contains the method factory name to be used. This name has to be previously logged. 
 Configuration: It contains the configuration expected by the method factory determined in the previous field. 
 
-Example: for Mines Locator, create an instance named fixed1. 
 
-Configuration file:
+### Example: create a _MinesLocator_ instance named _fixed1_
 
-[ejemplo de archivo de configuración]
+#### Configuration file:
 
+`
+root:
+  mineslocator:
+    random:
+      factory: "random_MinesLocator"
+    fixed1:
+      factory: "fixed_MinesLocator"
+      configuration:
+        mines:
+          - "0,0"
+          - "0,4"
+          - "4,0"
+          - "4,4"
+          - "2,2"
+    fixed2:
+      factory: "fixed_MinesLocator"
+      configuration:
+        mines:
+          - "0,0"
+          - "1,1"
+          - "2,2"
+          - "3,3"
+          - "4,4"
+`
 
+#### Instance creation
 
+ `instance, err := factory.GenericFactorySingleton().Create(“root.mineslocator.fixed1”)`
+
+_Operation:_
+* The name of the factory determined by: _“root.mineslocator.fixed1” + “.factory”_ is obtained. In this case, the value returned would be as follows: _fixed_MinesLocator_.
+* The method factory associated to _fixed_MinesLocator_ is obtained and it's invoked with the following configuration name as a parameter: _“root.mineslocator.fixed1” + “.configuration”_. 
+* The method factory can obtain the configuration of that path in any way, with GetObjet o GetString, etc.
 
 
